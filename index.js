@@ -1,4 +1,4 @@
-
+const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 require('dotenv').config()
 const express = require('express');
 const cors = require('cors');
@@ -10,7 +10,6 @@ app.use(express.json())
 
 console.log(process.env)
 
-const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 const uri = `mongodb+srv://${process.env.HOBBY_DB}:${process.env.SECRET_KEY}@cluster0.to6i0nk.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
 
 // Create a MongoClient with a MongoClientOptions object to set the Stable API version
@@ -55,7 +54,7 @@ async function run() {
       res.send(result)
     })
 
-    
+
 
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
