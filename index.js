@@ -11,7 +11,6 @@ app.use(express.json())
 
 const uri = `mongodb+srv://${ process.env.HOBBY_DB }:${ process.env.SECRET_KEY }@cluster0.to6i0nk.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`
 
-
 const client = new MongoClient(uri, {
     serverApi: {
         version: ServerApiVersion.v1,
@@ -81,11 +80,9 @@ async function run() {
     }
 }
 run().catch(console.dir)
-
 app.get('/', (req, res) => {
     res.send('hello')
 })
-
 app.listen(port, () => {
     console.log(`server ok, ${ port }`)
 })
