@@ -81,7 +81,7 @@ async function run() {
 }
 run().catch(console.dir)
 app.get('/', (req, res) => {
-    res.send('hello')
+    res.send('hello hobby')
 })
 app.listen(port, () => {
     console.log(`server ok, ${ port }`)
